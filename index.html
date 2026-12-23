@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="תורה אחת — מאגר שיעורי תורה מסודר לפי רבנים, נושאים, פרשת השבוע וסדרות.">
+  <meta name="theme-color" content="#16324F">
+  <title>תורה אחת — מאגר שיעורי תורה</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@600;700&family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">דלג לתוכן הראשי</a>
+
+  <!-- Owner Demo Banner (dismissible) -->
+  <div id="demoBanner" class="demo-banner" role="region" aria-label="הודעת תצוגה מקדימה">
+    <div class="container demo-banner__inner">
+      <div class="demo-banner__text">
+        <span class="demo-banner__dot" aria-hidden="true"></span>
+        <span id="demoBannerSummary">
+          <strong>תצוגה מקדימה (דמו אוטומטי):</strong> טוען נתוני ספרייה...
+        </span>
+      </div>
+      <div class="demo-banner__actions">
+        <button type="button" id="bannerAuditBtn" class="btn btn--banner">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16V9m5 7V5m5 11v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>צפה בדו״ח לפני/אחרי</span>
+        </button>
+        <button type="button" id="dismissBannerBtn" class="icon-btn icon-btn--banner" aria-label="סגור פס תצוגה מקדימה" title="סגור">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="#ravs" id="brandLink" class="brand" aria-label="חזרה לדף הבית — תורה אחת">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect x="2" y="2" width="32" height="32" rx="9" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M18 10.5C15.6 9.3 12.6 9 10 9.8v14.8c2.6-.7 5.6-.4 8 .9 2.4-1.3 5.4-1.6 8-.9V9.8c-2.6-.8-5.6-.5-8 .7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M18 10.5v15" stroke="#B68B3A" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span id="siteBrandTitle" class="brand__title">תורה אחת</span>
+          <span class="brand__subtitle">בית מדרש דיגיטלי</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" id="headerAuditBtn" class="btn btn--ghost btn--sm" title="דו״ח ארגון אוטומטי לפני ואחרי">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16V9m5 7V5m5 11v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="hide-xs">דו״ח לפני/אחרי</span>
+        </button>
+
+        <button type="button" id="bookmarksOpenBtn" class="btn btn--ghost btn--sm" aria-haspopup="dialog" aria-controls="bookmarksDrawer" title="השיעורים ששמרתי">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4.5L5 21V5a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <span class="hide-sm">השיעורים ששמרתי</span>
+          <span id="bookmarksCountBadge" class="count-pill count-pill--accent" hidden>0</span>
+        </button>
+
+        <button type="button" id="themeToggleBtn" class="icon-btn" aria-label="החלף למצב לילה" title="מצב יום / לילה">
+          <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Compact Editorial Hero + Instant Search -->
+  <section class="hero" aria-label="חיפוש מהיר במאגר השיעורים">
+    <div class="container hero__inner">
+      <div class="hero__heading">
+        <h1 class="hero__title">מאגר שיעורי תורה מסודר ונגיש</h1>
+        <p id="heroStatsLine" class="hero__stats tabular-nums">טוען את הקטלוג...</p>
+      </div>
+
+      <!-- Search Box + Instant Grouped Dropdown -->
+      <div class="search-wrap" id="searchWrap">
+        <div class="search-box" role="search">
+          <svg class="search-box__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input
+            type="search"
+            id="globalSearchInput"
+            class="search-box__input"
+            placeholder="חיפוש רב, סדרה, פרשת השבוע או נושא (למשל: שלום בית, פרשת יתרו, הרב...)"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="חיפוש במאגר השיעורים"
+            aria-autocomplete="list"
+            aria-controls="searchDropdown"
+            aria-expanded="false"
+          >
+          <span id="searchTimingBadge" class="search-box__timing tabular-nums" hidden></span>
+          <button type="button" id="searchClearBtn" class="icon-btn search-box__clear" aria-label="נקה חיפוש" hidden>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+        <div id="searchDropdown" class="search-dropdown" role="listbox" aria-label="תוצאות חיפוש מיידיות" hidden></div>
+      </div>
+
+      <!-- Quick Access Chips -->
+      <div class="quick-chips" aria-label="קישורי גישה מהירה">
+        <span class="quick-chips__label">גישה מהירה:</span>
+        <button type="button" class="chip" data-quick-action="topic" data-quick-value="parasha">פרשת השבוע</button>
+        <button type="button" class="chip" data-quick-action="search" data-quick-value="הלכות שבת">הלכות שבת</button>
+        <button type="button" class="chip" data-quick-action="topic" data-quick-value="shalom_bayit">שלום בית</button>
+        <button type="button" class="chip" data-quick-action="topic" data-quick-value="mussar">מוסר</button>
+        <button type="button" class="chip" data-quick-action="topic" data-quick-value="moadim">מועדים</button>
+        <button type="button" class="chip" data-quick-action="audience" data-quick-value="women">לנשים</button>
+      </div>
+
+      <!-- Resume Listening Prompt (shown if last played item exists in localStorage) -->
+      <div id="resumeBanner" class="resume-banner" hidden></div>
+    </div>
+  </section>
+
+  <!-- Main Navigation Tabs -->
+  <nav class="main-tabs" aria-label="מדורי הספרייה">
+    <div class="container">
+      <div class="main-tabs__list" role="tablist">
+        <button type="button" class="main-tab is-active" role="tab" id="tab-ravs" data-tab="ravs" aria-selected="true">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm13 10v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>רבנים</span>
+          <span id="tabCountRavs" class="tab-count tabular-nums"></span>
+        </button>
+
+        <button type="button" class="main-tab" role="tab" id="tab-topics" data-tab="topics" aria-selected="false">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>נושאים ופרשות</span>
+          <span id="tabCountTopics" class="tab-count tabular-nums"></span>
+        </button>
+
+        <button type="button" class="main-tab" role="tab" id="tab-series" data-tab="series" aria-selected="false">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>סדרות שיעורים</span>
+          <span id="tabCountSeries" class="tab-count tabular-nums"></span>
+        </button>
+
+        <button type="button" class="main-tab" role="tab" id="tab-other" data-tab="other" aria-selected="false">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span>עוד באתר</span>
+          <span id="tabCountOther" class="tab-count tabular-nums"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Dynamic Content Workspace -->
+  <main id="mainContent" class="main-content" tabindex="-1">
+    <div class="container">
+      <div id="viewRoot" class="view-root" aria-live="polite">
+        <div class="loading-state">
+          <div class="spinner" aria-hidden="true"></div>
+          <p>טוען את ספריית השיעורים...</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <strong>תורה אחת</strong> — תצוגת דמו לארגון אוטונומי של מאגר שיעורי תורה (קריאה בלבד מהמידע הציבורי).
+      </div>
+      <div class="site-footer__meta">
+        <span id="footerGeneratedAt" class="tabular-nums"></span>
+        <button type="button" id="footerAuditBtn" class="link-btn">צפייה בדו״ח שקיפות לפני/אחרי</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Bottom Audio Player -->
+  <aside id="stickyPlayer" class="sticky-player" aria-label="נגן שמע" hidden>
+    <div class="sticky-player__progress-top" aria-hidden="true">
+      <div id="playerTopProgressFill" class="sticky-player__progress-fill"></div>
+    </div>
+    <div class="container sticky-player__inner">
+      <!-- Track Info -->
+      <div class="player-meta">
+        <button type="button" id="playerPlayPauseBtn" class="player-play-btn" aria-label="הפעל שיעור">
+          <svg class="icon icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg>
+          <svg class="icon icon--pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>
+          <span class="player-spinner" aria-hidden="true"></span>
+        </button>
+
+        <div class="player-meta__text">
+          <div class="player-meta__title-row">
+            <span id="playerEpBadge" class="badge badge--gold tabular-nums" hidden></span>
+            <span id="playerTitle" class="player-meta__title"></span>
+          </div>
+          <div class="player-meta__sub">
+            <button type="button" id="playerRavBtn" class="player-rav-link"></button>
+            <span id="playerSeriesLabel" class="player-series-label" hidden></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scrubber & Skip Controls -->
+      <div class="player-center">
+        <div class="player-transport">
+          <button type="button" id="playerPrevEpBtn" class="icon-btn icon-btn--sm" title="פרק קודם בסדרה" aria-label="פרק קודם בסדרה" hidden>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14M16 12 7 6v12l9-6Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </button>
+
+          <button type="button" id="playerSkipBackBtn" class="skip-btn tabular-nums" title="אחורה 15 שניות" aria-label="דלג אחורה 15 שניות">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>15-</span>
+          </button>
+
+          <button type="button" id="playerSkipFwdBtn" class="skip-btn tabular-nums" title="קדימה 30 שניות" aria-label="דלג קדימה 30 שניות">
+            <span>30+</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8m0-5v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+
+          <button type="button" id="playerNextEpBtn" class="icon-btn icon-btn--sm" title="פרק הבא בסדרה" aria-label="פרק הבא בסדרה" hidden>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M8 12l9-6v12l-9-6Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <div class="player-timeline" dir="ltr">
+          <span id="playerCurrentTime" class="player-time tabular-nums">00:00</span>
+          <input type="range" id="playerSeekRange" class="player-range" min="0" max="100" value="0" step="0.1" aria-label="מיקום בשיעור">
+          <span id="playerDurationTime" class="player-time tabular-nums">--:--</span>
+        </div>
+      </div>
+
+      <!-- Speed, Download, Close -->
+      <div class="player-tools">
+        <button type="button" id="playerSpeedBtn" class="speed-btn tabular-nums" title="מהירות ניגון" aria-label="שנה מהירות ניגון">1x</button>
+        <a id="playerDownloadLink" class="icon-btn icon-btn--sm" href="#" download target="_blank" rel="noopener noreferrer" title="הורדה ישירה" aria-label="הורדה ישירה של הקובץ">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button type="button" id="playerCloseBtn" class="icon-btn icon-btn--sm" title="סגור נגן" aria-label="סגור נגן">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Error / Status Strip inside Player -->
+    <div id="playerErrorStrip" class="player-error-strip" hidden>
+      <div class="container player-error-strip__inner">
+        <span id="playerErrorText"></span>
+        <div class="player-error-strip__actions">
+          <button type="button" id="playerRetryBtn" class="btn btn--xs btn--outline">נסה שוב</button>
+          <a id="playerErrorDownload" class="btn btn--xs btn--primary" href="#" target="_blank" rel="noopener noreferrer">פתח / הורד ישירות</a>
+        </div>
+      </div>
+    </div>
+
+    <audio id="audioElement" preload="metadata"></audio>
+  </aside>
+
+  <!-- Video Preview Modal (clean handling for playable MP4 videos) -->
+  <div id="videoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle" hidden>
+    <div class="modal modal--video">
+      <div class="modal__header">
+        <div>
+          <h2 id="videoModalTitle" class="modal__title">צפייה בשיעור וידאו</h2>
+          <p id="videoModalSub" class="modal__sub"></p>
+        </div>
+        <button type="button" id="videoModalCloseBtn" class="icon-btn" aria-label="סגור חלון וידאו">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="modal__body modal__body--video">
+        <video id="videoElement" class="video-player" controls playsinline preload="metadata"></video>
+        <div id="videoErrorBox" class="inline-notice inline-notice--warn" hidden>
+          לא ניתן לנגן את קובץ הווידאו ישירות בדפדפן. ניתן להוריד או לפתוח אותו ישירות בקישור מטה.
+        </div>
+      </div>
+      <div class="modal__footer">
+        <a id="videoModalDownload" class="btn btn--primary" href="#" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>הורדה / פתיחה ישירה</span>
+        </a>
+        <button type="button" id="videoModalDoneBtn" class="btn btn--outline">סגור</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Saved Bookmarks & Resume History Drawer -->
+  <div id="bookmarksBackdrop" class="drawer-backdrop" hidden>
+    <aside id="bookmarksDrawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="bookmarksDrawerTitle">
+      <div class="drawer__header">
+        <div>
+          <h2 id="bookmarksDrawerTitle" class="drawer__title">השיעורים ששמרתי</h2>
+          <p class="drawer__sub">נשמר מקומית בדפדפן שלך — ללא צורך בהרשמה</p>
+        </div>
+        <button type="button" id="bookmarksCloseBtn" class="icon-btn" aria-label="סגור מגירת סימניות">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div class="drawer__tabs" role="tablist">
+        <button type="button" class="drawer-tab is-active" data-drawer-tab="saved" role="tab" aria-selected="true">
+          שמורים <span id="drawerSavedCount" class="count-pill tabular-nums">0</span>
+        </button>
+        <button type="button" class="drawer-tab" data-drawer-tab="history" role="tab" aria-selected="false">
+          המשך האזנה <span id="drawerHistoryCount" class="count-pill tabular-nums">0</span>
+        </button>
+      </div>
+
+      <div id="bookmarksDrawerBody" class="drawer__body"></div>
+    </aside>
+  </div>
+
+  <!-- Owner "Before & After" Audit Modal / Drawer -->
+  <div id="auditModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="auditModalTitle" hidden>
+    <div class="modal modal--audit">
+      <div class="modal__header modal__header--audit">
+        <div>
+          <span class="badge badge--gold">דו״ח שקיפות לבעל האתר</span>
+          <h2 id="auditModalTitle" class="modal__title">דו״ח לפני ואחרי — ארגון אוטונומי של המאגר</h2>
+          <p class="modal__sub">מבוסס 100% על קריאה בלבד (Read-Only) מהמידע הציבורי, ללא כל שינוי בשרת הקיים</p>
+        </div>
+        <button type="button" id="auditCloseBtn" class="icon-btn" aria-label="סגור דו״ח לפני ואחרי">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div id="auditModalBody" class="modal__body"></div>
+    </div>
+  </div>
+
+  <!-- Subtle Toast Container -->
+  <div id="toastRegion" class="toast-region" role="status" aria-live="polite"></div>
+
+  <script>
+    if (window.location.protocol === "file:") {
+      setTimeout(function () {
+        if (window.__TORA1_BOOTED__ || window.__INLINE_CATALOG__) return;
+        var vr = document.getElementById("viewRoot");
+        if (vr) {
+          vr.innerHTML =
+            '<div class="empty-state">' +
+            '<div class="empty-state__title">קובץ זה מיועד לשרת אינטרנט (dist/index.html)</div>' +
+            '<p style="margin:10px 0 16px">לפתיחה ישירה מהמחשב (דאבל-קליק ללא שרת), יש לפתוח את הקובץ העצמאי <code>release/tora1-demo.html</code> שבו כל הקטלוג מוטמע בפנים.</p>' +
+            '<a class="btn btn--primary btn--sm" href="../release/tora1-demo.html">פתח את tora1-demo.html העצמאי</a>' +
+            '</div>';
+        }
+      }, 900);
+    }
+  </script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
