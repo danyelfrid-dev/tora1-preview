@@ -350,7 +350,7 @@ export function createAuditDrawer(options) {
               <tr>
                 <td><strong>שינויים בשרת האתר</strong></td>
                 <td class="audit-cell--before">נדרשת תחזוקה ידנית שוטפת</td>
-                <td class="audit-cell--after">0 שינויים — 100% קריאה בלבד מהמידע הציבורי</td>
+                <td class="audit-cell--after">0 שינויים — 100% קריאה בלבד מהמידע שברשותכם</td>
               </tr>
             </tbody>
           </table>
