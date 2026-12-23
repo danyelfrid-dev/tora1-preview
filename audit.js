@@ -348,6 +348,15 @@ export function createAuditDrawer(options) {
                 <td class="audit-cell--after">נגן דביק עם מהירות, דילוג, המשך אוטומטי בסדרה וזיכרון מיקום מקומי</td>
               </tr>
               <tr>
+                <td><strong>אימות עקביות קולית (Voiceprint)</strong></td>
+                <td class="audit-cell--before">שיוך לפי שם תיקייה/קובץ בלבד — חשוף לערבוב דוברים</td>
+                <td class="audit-cell--after tabular-nums">${
+                  Number(audit.voiceprint_checked_count || 0) > 0
+                    ? `אומתו ${auditFormatNum(audit.voiceprint_checked_count)} קבצי MP3 במודל WavLM (${Number(audit.voiceprint_verified_pct || 0).toFixed(1)}% עקביות, ${auditFormatNum(audit.voiceprint_outliers_fixed || 0)} חריגים תוקנו)`
+                    : "מנגנון WavLM (Bandpass 100–3600 Hz) מוכן להרצה מלאה לאימות עקביות כל רב"
+                }</td>
+              </tr>
+              <tr>
                 <td><strong>שינויים בשרת האתר</strong></td>
                 <td class="audit-cell--before">נדרשת תחזוקה ידנית שוטפת</td>
                 <td class="audit-cell--after">0 שינויים — 100% קריאה בלבד מהמידע שברשותכם</td>
